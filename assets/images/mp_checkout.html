@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Mercado Pago Checkout Demo</title>
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background: #f6f9fc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+      #wallet_container {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      }
+      h2 {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wallet_container">
+      <h2>Mercado Pago Demo</h2>
+    </div>
+    <script>
+      // 👇 Replace with your own public key
+      const mp = new MercadoPago("TEST-1234abcd-5678efgh-9012ijkl-3456mnop", { locale: "es-AR" });
+
+      // Create a simple wallet brick (UI demo only)
+      mp.bricks().create("wallet", "wallet_container", {
+        initialization: {
+          preferenceId: "2324373457-c435590b-3bb5-413b-b68b-fa5ffa91b63a" // demo preference ID
+        },
+        customization: {
+          texts: { valueProp: "smart_option" }
+        }
+      });
+    </script>
+  </body>
+</html>
